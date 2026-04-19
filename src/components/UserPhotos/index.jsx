@@ -53,7 +53,7 @@ function UserPhotos() {
 
   useEffect(() => {
     async function getPhotos() {
-      const result = await fetchModel(`/photosOfUser/${userId}`); // Gọi API lấy ảnh[cite: 104].
+      const result = await fetchModel(`/photo/photosOfUser/${userId}`); // Gọi API lấy ảnh[cite: 104].
       setPhotos(result.data);
     }
     getPhotos();

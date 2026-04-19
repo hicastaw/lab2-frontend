@@ -20,7 +20,7 @@
 // }
 
 import React, { useState, useEffect } from "react";
-import { Divider, List, ListItem, ListItemText, Typography } from "@mui/material";
+import { Divider, List, ListItem, ListItemText, Typography, Box, Badge, Chip } from "@mui/material";
 import { Link } from "react-router-dom";
 import fetchModel from "../../lib/fetchModelData";
 
@@ -39,8 +39,34 @@ function UserList() {
     <List component="nav">
       {users.map((user) => (
         <React.Fragment key={user._id}>
-          <ListItem button component={Link} to={`/users/${user._id}`}>
-            <ListItemText primary={`${user.first_name} ${user.last_name}`} />
+          <ListItem 
+             sx={{ display: 'flex', justifyContent: 'space-between' }}
+          >
+            <Box component={Link} to={`/users/${user._id}`} sx={{ textDecoration: 'none', color: 'inherit', flexGrow: 1 }}>
+               <ListItemText primary={`${user.first_name} ${user.last_name}`} />
+            </Box>
+            
+            <Box sx={{ display: 'flex', gap: 1 }}>
+               {/* Photo count bubble (Green) */}
+               {user.photoCount !== undefined && (
+                 <Chip 
+                    label={user.photoCount} 
+                    size="small" 
+                    sx={{ backgroundColor: '#4caf50', color: 'white' }} 
+                 />
+               )}
+               {/* Comment count bubble (Red) linking to UserComments */}
+               {user.commentCount !== undefined && (
+                 <Chip 
+                    label={user.commentCount} 
+                    size="small" 
+                    component={Link}
+                    to={`/comments/${user._id}`}
+                    clickable
+                    sx={{ backgroundColor: '#f44336', color: 'white', textDecoration: 'none' }} 
+                 />
+               )}
+            </Box>
           </ListItem>
           <Divider />
         </React.Fragment>
@@ -48,6 +74,5 @@ function UserList() {
     </List>
   );
 }
-
 
 export default UserList;
